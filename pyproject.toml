@@ -1,0 +1,40 @@
+[project]
+name = "llm_gen"
+version = "0.1.0"
+description = "A project for LLM generation using vLLM."
+requires-python = ">=3.8"
+authors = [
+  { name = "Microsoft", email = "firstname.lastname@microsoft.com" }
+]
+
+dependencies = [
+    "hydra-core",
+    "omegaconf",
+    "torch==2.8.0",
+    "wandb",
+    "vllm",
+    "datasets",
+    "torch",
+    "flash-attn",
+    "transformers",
+    "datasets",
+    "pydantic",
+]
+
+[tool.uv]
+no-build-isolation-package = ["flash-attn"]
+
+
+[tool.uv.sources]
+torch = [
+  { index = "torch-cuda"},
+]
+torchvision = [
+  { index = "torch-cuda"}
+]
+
+
+[[tool.uv.index]]
+name = "torch-cuda"
+url = "https://download.pytorch.org/whl/cu129"
+explicit = true
