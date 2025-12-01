@@ -27,5 +27,9 @@ generation:
     top_p: 0.95
     max_tokens: 2048
 
+push_to_hub:
+  repo_id: "YourAccount/RepoID"
+  private: true
+  split: train
 # Output settings
 output_dir: "./generated_output/${wandb.project}/${generation.model_name}"

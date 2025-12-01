@@ -155,9 +155,22 @@ def main(cfg: DictConfig):
         json.dump(all_generated_data, f, indent=4, ensure_ascii=False)
         
     logger.info(f"Successfully saved all generated data to: {output_path}")
+
+    if hasattr(cfg, 'push_to_hub'):
+        hub_cfg = cfg.push_to_hub
+        logger.info(f"Pushing dataset to Hugging Face Hub: {hub_cfg.repo_id}")
+        hf_dataset = Dataset.from_list(all_generated_data)
+        hf_dataset.push_to_hub(
+            repo_id=hub_cfg.repo_id,
+            split=hub_cfg.get("split", "train"),
+            private=hub_cfg.get("private", True),
+            commit_message=hub_cfg.get("commit_message", f"Add generated data")
+        )
+        logger.info("Successfully pushed dataset to the Hub.")
+
     wandb.finish()
 
-if __name__ == "__main__":      
+if __name__ == "__main__":
     import torch.multiprocessing as mp
     mp.set_start_method('spawn', force=True)                                                                                                                                                                                                                            
     register_omegaconf_resolvers()
